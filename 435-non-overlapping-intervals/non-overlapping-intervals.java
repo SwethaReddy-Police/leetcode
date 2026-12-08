@@ -1,29 +1,21 @@
 class Solution {
-    public int eraseOverlapIntervals(int[][] arr) {
+    public int eraseOverlapIntervals(int[][] intervals) {
 
-        List<int[]> al = new ArrayList<>();
+        Arrays.sort(intervals, (a,b) -> Integer.compare(a[1],b[1]));
 
-        Arrays.sort(arr, (a,b) -> Integer.compare(a[0],b[0]));
+        int count = 0;
+        int end = intervals[0][1];
 
-        int c = 0;
+        for(int i = 1; i < intervals.length; i++) {
 
-        for(int i=0; i<arr.length; i++) {
-
-            int start = arr[i][0];
-            int end = arr[i][1];
-
-            if(al.isEmpty() || start >= al.get(al.size()-1)[1]) {
-                al.add(arr[i]);
+            if(intervals[i][0] < end) {
+                count++;
             }
             else {
-                c++;
-
-                if(end < al.get(al.size()-1)[1]) {
-                    al.set(al.size()-1, arr[i]);
-                }
+                end = intervals[i][1];
             }
         }
 
-        return c;
+        return count;
     }
 }
