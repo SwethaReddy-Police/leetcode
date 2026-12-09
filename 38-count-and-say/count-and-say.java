@@ -5,7 +5,7 @@ class Solution {
             return "1";
         }
         String s="1";
-        for(int i=1;i<n;i++)
+        for(int i=2;i<=n;i++)
         {
             int l=0;
             int r=0;
