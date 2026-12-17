@@ -9,7 +9,7 @@ class Solution {
         while(i < nums.length) {
 
             // Remove expired indices
-            while(!dq.isEmpty() && dq.peekFirst() <= i-k) {
+            if(!dq.isEmpty() && dq.peekFirst() <= i-k) {
                 dq.pollFirst();
             }
 
