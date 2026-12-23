@@ -1,28 +1,18 @@
 class Solution {
-    public int timeRequiredToBuy(int[] arr, int k) {
-        Queue<Integer> q = new LinkedList<>();
+    public int timeRequiredToBuy(int[] tickets, int k) {
 
-        for(int i = 0; i < arr.length; i++) {
-            q.add(i);
-        }
+        int time = 0;
 
-        int c = 0;
+        for(int i = 0; i < tickets.length; i++) {
 
-        while(!q.isEmpty()) {
-            int i = q.poll();
-
-            arr[i]--;
-            c++;
-
-            if(i == k && arr[i] == 0) {
-                return c;
+            if(i <= k) {
+                time += Math.min(tickets[i], tickets[k]);
             }
-
-            if(arr[i] > 0) {
-                q.add(i);
+            else {
+                time += Math.min(tickets[i], tickets[k] - 1);
             }
         }
 
-        return c;
+        return time;
     }
 }
